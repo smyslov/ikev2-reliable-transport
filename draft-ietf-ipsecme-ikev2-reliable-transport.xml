@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="US-ASCII"?>
 <rfc category="std" docName="draft-ietf-ipsecme-ikev2-reliable-transport-08"
-     ipr="trust200902" submissionType="IETF" xml:lang="en">
+     ipr="trust200902" submissionType="IETF" updates="9329" xml:lang="en">
   <?xml-stylesheet type='text/xsl' href='rfc2629.xslt' ?>
 
   <?rfc toc="yes" ?>
@@ -61,7 +61,8 @@
       IKEv2 can operate over TCP, while IPsec tunnels use unreliable
       transport. This feature allows IKEv2 to effectively exchange large blobs
       of data (e.g., when post-quantum algorithms are employed) while avoiding
-      performance problems that arise when IPsec uses TCP.</t>
+      performance problems that arise when IPsec uses TCP. This document
+      updates RFC 9329.</t>
     </abstract>
   </front>
 
@@ -80,10 +81,10 @@
       (PQC) algorithms began to be incorporated into IKEv2 using multiple key
       exchanges <xref target="RFC9370"></xref>. Most post-quantum algorithms
       require IKE peers to exchange much more data, than classical algorithms,
-      up to tens (or even hundreds) Kbytes. A few proposals exist that allow
-      overcoming the 64 Kbytes limitation on the size of an IKE payload (<xref
-      target="I-D.nir-ipsecme-big-payload"></xref>, <xref
-      target="I-D.smyslov-ipsecme-ikev2-extended-pld"></xref>, <xref
+      up to tens or even hundreds of Kbytes. A few proposals exist that allow
+      overcoming the 64 Kbytes limitation on the size of an IKE payload (see,
+      for example, <xref target="I-D.ietf-ipsecme-big-payload"></xref>, <xref
+      target="I-D.smyslov-ipsecme-ikev2-extended-pld"></xref>, and <xref
       target="I-D.tjhai-ikev2-beyond-64k-limit"></xref>).</t>
 
       <t>When IKE messages grow to tens or even hundreds of kilobytes, using
@@ -91,18 +92,14 @@
       <xref target="RFC7383"></xref> helps mitigate IP fragmentation issues
       and ensures that each IKE message fragment fits into a UDP datagram,
       even if the original message does not. However, all IKE fragments are
-      always sent (and retransmitted) simultaneously, meaning that as the
-      number of fragments increases and congestion control remains absent, the
-      simple retransmission mechanism of IKEv2 will perform poorly potentially
-      causing even more problems for the network.</t>
+      always sent (and retransmitted) simultaneously and without congestion
+      control, so as the number of fragments increases, the simple
+      retransmission mechanism of IKEv2 performs poorly and can cause more
+      problems for the network.</t>
 
-      <t>In some cases, a pure PQC Key Exchange may be required for specific
-      deployments, particularly those governed by regulatory or compliance
-      mandates that necessitate exclusive use of post-quantum cryptography.
-      Examples include high-security environments or sectors governed by
-      stringent cryptographic standards. In this case larger amount of data
-      needs to be sent in the IKE_SA_INIT exchange, that makes using UDP
-      problematic. For PQ KEM algorithms, if TCP is used for IKEv2 and peers
+      <t>If a pure PQC key exchange is required, then a larger amount of
+      data needs to be sent in the IKE_SA_INIT exchange, which makes using
+      UDP problematic. For PQ KEM algorithms, if TCP is used for IKEv2 and peers
       do not require traditional algorithms, then PQ KEM can be used directly
       within the IKE_SA_INIT message when TCP transport is enabled for IKEv2.
       This approach allows IKEv2 to avoid UDP fragmentation concerns while
@@ -118,7 +115,9 @@
 
       <t>This specification allows IKE and IPsec transports to be decoupled,
       making it possible to use a reliable transport for IKEv2 while
-      continuing to use an unreliable transport for IPsec.</t>
+      continuing to use an unreliable transport for IPsec. The resulting
+      updates to <xref target="RFC9329"></xref> are summarized in <xref
+      target="updates"></xref>.</t>
 
       <t>The proposed mechanism would enable the use of all parameter sets of
       a post-quantum key exchange algorithm in IKE_SA_INIT as a
@@ -170,7 +169,7 @@
         IKE_AUTH). The responder <bcp14>MUST</bcp14> be prepared to receive
         these exchanges over TCP. When establishing the TCP connection, the
         initiator <bcp14>MUST</bcp14> include the IKETCP prefix as specified
-        in Section 3.1 of <xref target="RFC9329" />. If the initiator is
+        in Section 4 of <xref target="RFC9329" />. If the initiator is
         unable to establish a TCP connection to port 4500, it
         <bcp14>MUST</bcp14> cancel the current IKE SA establishment. The
         initiator in this case can restart the IKE_SA_INIT exchange over UDP
@@ -279,7 +278,7 @@ N(SEPARATE_TRANSPORTS)  --->
         specification <bcp14>MUST</bcp14> ignore any data if present.</t>
       </section>
 
-      <section title="ESP Behavior">
+      <section anchor="esp" title="ESP Behavior">
         <t>Child SAs are created as specified in IKEv2 <xref
         target="RFC7296" />. ESP packets either use direct transport over IP
         or are UDP encapsulated if NAT is detected. If UDP transport for ESP
@@ -289,9 +288,9 @@ N(SEPARATE_TRANSPORTS)  --->
         protocol than IKE, intermediate devices might apply different
         filtering rules. If traffic is bidirectional, the absence of incoming 
         ESP packets indicates a possible connectivity issue with ESP.  
-        Alternatively, the encrypted ESP ping mechanism defined in <xref
-        target="I-D.ietf-ipsecme-encrypted-esp-ping" /> <bcp14>MAY</bcp14> be
-        used to check ESP connectivity.</t>
+        Alternatively, an encrypted ESP ping mechanism, for example, the one
+        defined in <xref target="I-D.ietf-ipsecme-encrypted-esp-ping" />,
+        might be used to check ESP connectivity.</t>
       </section>
 
       <section anchor="nat" title="NAT Considerations">
@@ -362,8 +361,8 @@ N(SEPARATE_TRANSPORTS)  --->
             the Happy Eyeballs algorithm <xref target="RFC8305" />, giving
             preference to ESP sent directly over IP while avoiding excessive
             delay if it is not reachable.</t>
-          </list>One way to perform this verification is to use an ESP Echo
-        Request <xref target="I-D.ietf-ipsecme-encrypted-esp-ping" />.</t>
+          </list>One example might be to perform this verification using an
+        ESP Echo Request <xref target="I-D.ietf-ipsecme-encrypted-esp-ping" />.</t>
       </section>
     </section>
 
@@ -374,8 +373,9 @@ N(SEPARATE_TRANSPORTS)  --->
         TCP encapsulation of IKE and ESP packets <xref target="RFC9329" />
         specifies that when using TCP as the IKE transport, a peer should
         attempt to switch back to UDP in the event of an IP address change.
-        This specification updates that requirement: when separate transports
-        are used for IKE and ESP, peers <bcp14>MUST</bcp14> NOT attempt to
+        This specification updates that requirement of <xref
+        target="RFC9329" /> (see <xref target="updates" />): when separate
+        transports are used for IKE and ESP, peers <bcp14>MUST NOT</bcp14> attempt to
         switch the IKE SA transport from TCP to UDP. However, an ESP SA
         <bcp14>MAY</bcp14> switch from UDP to TCP if UDP is blocked at the new
         IP address.</t>
@@ -393,7 +393,7 @@ N(SEPARATE_TRANSPORTS)  --->
         <bcp14>MUST</bcp14> use the procedure defined in <xref target="nat" /> for IP and port updating for ESP SA(s)
         (note that this is permitted by MOBIKE, see Section 3.8 of <xref target="RFC4555" />). 
         If no incoming ESP traffic is available to trigger this update, an ESP Echo Request 
-        <xref target="I-D.ietf-ipsecme-encrypted-esp-ping" /> <bcp14>MAY</bcp14> be used. 
+        <xref target="I-D.ietf-ipsecme-encrypted-esp-ping" /> might be used. 
         The peer that is behind a NAT <bcp14>MUST NOT</bcp14> update the IP address and port of its peer for ESP SA(s).
         </t>
       </section>
@@ -409,6 +409,19 @@ N(SEPARATE_TRANSPORTS)  --->
         is configured to use only TCP. This is because the IKE_SESSION_RESUME
         exchange does not transfer large public keys.</t>
       </section>
+    </section>
+
+    <section anchor="updates" title="Updates to RFC 9329">
+      <t>When separate transports are negotiated, this document updates
+      <xref target="RFC9329"></xref> as follows:</t>
+
+      <t><list style="symbols">
+          <t>Section 5: ESP is not required to use TCP when IKE uses TCP
+          (<xref target="protocol"></xref>).</t>
+
+          <t>Section 7.1: After an IP address change, the IKE SA stays on TCP
+          (<xref target="mobike"></xref>).</t>
+        </list></t>
     </section>
 
     <section anchor="ops" title="Operational Considerations">
@@ -428,6 +441,11 @@ N(SEPARATE_TRANSPORTS)  --->
       IKE transport. Failure to confirm ESP reachability does not by itself
       weaken IKEv2 authentication or the cryptographic protection of the
       negotiated Child SA.</t>
+
+      <t>An attacker that blocks ESP but not the TCP connection used by IKE
+      causes a denial of service that IKE liveness checks do not detect.
+      <xref target="esp"></xref> describes how peers detect this condition
+      and switch ESP to TCP.</t>
     </section>
 
     <section anchor="iana" title="IANA Considerations">
@@ -471,7 +489,7 @@ N(SEPARATE_TRANSPORTS)  --->
 
       <?rfc include="https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.9370.xml" ?>
 
-      <?rfc include="https://xml2rfc.ietf.org/public/rfc/bibxml3/reference.I-D.nir-ipsecme-big-payload.xml" ?>
+      <?rfc include="https://xml2rfc.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-ipsecme-big-payload.xml" ?>
 
       <?rfc include="https://xml2rfc.ietf.org/public/rfc/bibxml3/reference.I-D.tjhai-ikev2-beyond-64k-limit.xml" ?>
 
