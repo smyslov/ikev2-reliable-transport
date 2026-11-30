@@ -419,7 +419,7 @@ N(SEPARATE_TRANSPORTS)  --->
           <t>Section 5: ESP is not required to use TCP when IKE uses TCP
           (<xref target="protocol"></xref>).</t>
 
-          <t>Section 7.1: After an IP address change, the IKE SA stays on TCP
+          <t>Section 7.1: After an IP address change, the IKE SA stays on TCP while ESP SAs still migrate between TCP and UDP based on UDP availability on a new path
           (<xref target="mobike"></xref>).</t>
         </list></t>
     </section>
