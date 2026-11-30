@@ -442,8 +442,9 @@ N(SEPARATE_TRANSPORTS)  --->
       weaken IKEv2 authentication or the cryptographic protection of the
       negotiated Child SA.</t>
 
-      <t>An attacker that blocks ESP but not the TCP connection used by IKE
-      causes a denial of service that IKE liveness checks do not detect.
+      <t>An attacker that blocks ESP sent over UDP or directly over IP, while
+      allowing the TCP connection used by IKE, causes a denial of service
+      that IKE liveness checks do not detect.
       <xref target="esp"></xref> describes how peers detect this condition
       and switch ESP to TCP.</t>
     </section>
