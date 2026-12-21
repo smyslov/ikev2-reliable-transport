@@ -347,13 +347,13 @@ N(SEPARATE_TRANSPORTS)  --->
         as follows:</t>
 
         <t><list style="symbols">
-            <t>If a NAT was detected, the initiator <bcp14>SHOULD</bcp14>
-            probe ESP using UDP encapsulation on port 4500 <xref
+            <t>If a NAT was detected, the initiator probes ESP using UDP
+            encapsulation on port 4500 <xref
             target="RFC3948" />.</t>
 
-            <t>If no NAT was detected, the initiator <bcp14>SHOULD</bcp14>
-            probe ESP directly over IP. If no response is received after a
-            short delay, the initiator <bcp14>SHOULD</bcp14> also probe using
+            <t>If no NAT was detected, the initiator should probe ESP directly
+            over IP. If no response is received after a short delay, the
+            initiator should also probe using
             UDP encapsulation on port 4500 <xref target="RFC3948" />, since
             some middleboxes do not allow IP traffic without UDP or TCP
             transport. The initiator <bcp14>MUST</bcp14> use the transport for
