@@ -461,7 +461,7 @@ N(SEPARATE_TRANSPORTS)  --->
       </figure>
     </section>
 
-    <section anchor="ACK" title="IAcknowledgments">
+    <section anchor="ACK" title="Acknowledgments">
       <t>Thanks to Hannes Tschofenig, Dan Wing, Songbo Bu, Guilin Wang, 
       Andrew Cagney, and Tim Chown for the discussion and comments.</t>
     </section>
