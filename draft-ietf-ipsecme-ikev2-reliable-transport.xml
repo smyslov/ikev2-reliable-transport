@@ -296,7 +296,7 @@ N(SEPARATE_TRANSPORTS)  --->
 
       <section anchor="nat" title="NAT Considerations">
         <t>NAT detection follows the standard mechanism defined in Section
-        2.23 of <xref target="RFC7296" />. For this purpose peers use 
+        2.23 of <xref target="RFC7296" />. For this purpose peers use
         NAT_DETECTION_SOURCE_IP and NAT_DETECTION_DESTINATION_IP
         notifications in IKE_SA_INIT, regardless of whether IKE_SA_INIT is
         sent over UDP or TCP. NAT detection can be omitted only
