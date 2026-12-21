@@ -235,7 +235,7 @@ N(SEPARATE_TRANSPORTS)  --->
         notification in the IKE_SA_INIT response, the initiator
         <bcp14>MUST NOT</bcp14> use separate transports for
 this IKE SA.
-        does not support separate transports. In this case, both IKEv2
+        In this case, both IKEv2
         messages and ESP packets <bcp14>MUST</bcp14> be sent over TCP as
         specified in <xref target="RFC9329" />.</t>
 
