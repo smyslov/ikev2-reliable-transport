@@ -220,8 +220,8 @@ N(SEPARATE_TRANSPORTS)  --->
         exchange payloads (with large public keys) are used in IKE_SA_INIT. 
         In this case, the initiator includes the SEPARATE_TRANSPORTS notification
         in the IKE_SA_INIT request to indicate its preference to use separate
-        transports; IKEv2 over TCP and ESP over UDP or over IP (provided that UDP is not
-        blocked in the network path or there are no NATs in between).</t>
+        transports; IKEv2 over TCP, and ESP directly over IP or UDP encapsulated,
+        as determined by <xref target="udp-reach" />.</t>
 
         <t>If the responder supports this extension, it includes the
         SEPARATE_TRANSPORTS notification in the IKE_SA_INIT response. In this
