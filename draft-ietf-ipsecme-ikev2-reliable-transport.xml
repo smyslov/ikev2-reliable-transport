@@ -217,11 +217,11 @@ N(SEPARATE_TRANSPORTS)  --->
         <t>Alternatively, the initiator <bcp14>MAY</bcp14> start IKE_SA_INIT
         over TCP port 4500 directly, as specified in TCP encapsulation of IKE
         and ESP packets <xref target="RFC9329" />, for example, when large key
-        exchange payloads (with large public keys) are used in IKE_SA_INIT. 
+        exchange payloads (with large public keys) are used in IKE_SA_INIT or when it is known that UDP is blocked and that no NAT is present between the peers.
         In this case, the initiator includes the SEPARATE_TRANSPORTS notification
         in the IKE_SA_INIT request to indicate its preference to use separate
-        transports; IKEv2 over TCP and ESP over UDP, provided that UDP is not
-        blocked in the network path.</t>
+        transports: IKEv2 over TCP, and ESP directly over IP or UDP encapsulated,
+        as determined by <xref target="udp-reach" />.</t>
 
         <t>If the responder supports this extension, it includes the
         SEPARATE_TRANSPORTS notification in the IKE_SA_INIT response. In this
